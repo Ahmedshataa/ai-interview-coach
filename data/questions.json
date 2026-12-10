@@ -1,0 +1,1174 @@
+[
+ {
+  "id": "py-list-tuple",
+  "domain": "python",
+  "level": "junior",
+  "question": "What is the difference between a list and a tuple in Python?",
+  "key_points": [
+   {
+    "point": "lists are mutable, tuples are immutable",
+    "keywords": [
+     "mutable",
+     "immutable",
+     "can't change",
+     "cannot change",
+     "cannot be changed",
+     "modify"
+    ]
+   },
+   {
+    "point": "tuples can be dict keys / hashable",
+    "keywords": [
+     "hashable",
+     "dictionary key",
+     "dict key",
+     "hash"
+    ]
+   },
+   {
+    "point": "syntax: [] vs ()",
+    "keywords": [
+     "bracket",
+     "parenthes",
+     "[]",
+     "()"
+    ]
+   },
+   {
+    "point": "tuples are lighter / faster",
+    "keywords": [
+     "faster",
+     "memory",
+     "lighter",
+     "performance"
+    ]
+   }
+  ],
+  "model_answer": "A list is mutable: you can add, remove or change items. A tuple is immutable, so it is hashable when its items are, which lets it be a dictionary key or set member. Lists use [], tuples use (). Tuples use a bit less memory and signal fixed data, like coordinates.",
+  "follow_up": "When would you return a tuple from a function?"
+ },
+ {
+  "id": "py-decorator",
+  "domain": "python",
+  "level": "mid",
+  "question": "What is a decorator in Python and when would you use one?",
+  "key_points": [
+   {
+    "point": "a function that takes a function and returns a new one",
+    "keywords": [
+     "takes a function",
+     "takes another function",
+     "wraps",
+     "wrapped",
+     "wrapper",
+     "returns a function",
+     "higher-order",
+     "higher order"
+    ]
+   },
+   {
+    "point": "adds behaviour without changing the original code",
+    "keywords": [
+     "without changing",
+     "without modifying",
+     "without editing",
+     "extend",
+     "add behavio",
+     "adding behavio",
+     "adds behavio"
+    ]
+   },
+   {
+    "point": "@ syntax",
+    "keywords": [
+     "@"
+    ]
+   },
+   {
+    "point": "examples: logging, timing, caching, auth",
+    "keywords": [
+     "logging",
+     "timing",
+     "cache",
+     "caching",
+     "lru_cache",
+     "authentication",
+     "auth",
+     "retry"
+    ]
+   }
+  ],
+  "model_answer": "A decorator is a function that takes another function and returns a wrapped version, adding behaviour without editing the original. You apply it with @name above the def. Typical uses: logging, timing, caching (functools.lru_cache), retries and access checks.",
+  "follow_up": "How do you keep the original function's name and docstring? (functools.wraps)"
+ },
+ {
+  "id": "py-generator",
+  "domain": "python",
+  "level": "mid",
+  "question": "What is a generator and why is it useful?",
+  "key_points": [
+   {
+    "point": "uses yield",
+    "keywords": [
+     "yield"
+    ]
+   },
+   {
+    "point": "produces values lazily, one at a time",
+    "keywords": [
+     "lazy",
+     "lazily",
+     "one at a time",
+     "on demand",
+     "on the fly"
+    ]
+   },
+   {
+    "point": "saves memory for large data",
+    "keywords": [
+     "memory",
+     "large",
+     "big file",
+     "stream"
+    ]
+   },
+   {
+    "point": "is an iterator / can be consumed once",
+    "keywords": [
+     "iterator",
+     "iterate",
+     "next(",
+     "once"
+    ]
+   }
+  ],
+  "model_answer": "A generator is a function that uses yield to produce values one at a time, only when asked. It is an iterator, so you loop over it once. Because it never builds the whole sequence in memory, it suits large files and streams.",
+  "follow_up": "What is the difference between a generator expression and a list comprehension?"
+ },
+ {
+  "id": "py-gil",
+  "domain": "python",
+  "level": "senior",
+  "question": "What is the GIL and how does it affect multithreading in Python?",
+  "key_points": [
+   {
+    "point": "global interpreter lock: one thread runs Python bytecode at a time",
+    "keywords": [
+     "global interpreter lock",
+     "one thread",
+     "single thread",
+     "bytecode"
+    ]
+   },
+   {
+    "point": "CPU-bound threads do not run in parallel",
+    "keywords": [
+     "cpu-bound",
+     "cpu bound",
+     "parallel",
+     "not truly"
+    ]
+   },
+   {
+    "point": "I/O-bound threads still help",
+    "keywords": [
+     "i/o",
+     "io-bound",
+     "io bound",
+     "network",
+     "waiting"
+    ]
+   },
+   {
+    "point": "use multiprocessing / C extensions for CPU work",
+    "keywords": [
+     "multiprocessing",
+     "processes",
+     "process pool",
+     "numpy",
+     "c extension"
+    ]
+   }
+  ],
+  "model_answer": "The Global Interpreter Lock lets only one thread execute Python bytecode at a time in CPython. So threads do not speed up CPU-bound work, but they still help I/O-bound work like network calls, because the lock is released while waiting. For CPU work use multiprocessing or libraries that run in C, like NumPy.",
+  "follow_up": "What changes with free-threaded Python builds?"
+ },
+ {
+  "id": "py-copy",
+  "domain": "python",
+  "level": "junior",
+  "question": "What is the difference between a shallow copy and a deep copy?",
+  "key_points": [
+   {
+    "point": "shallow copy copies the outer object only",
+    "keywords": [
+     "outer",
+     "top level",
+     "top-level",
+     "references",
+     "same inner"
+    ]
+   },
+   {
+    "point": "deep copy copies nested objects recursively",
+    "keywords": [
+     "recursive",
+     "nested",
+     "everything",
+     "all levels"
+    ]
+   },
+   {
+    "point": "copy module: copy.copy / copy.deepcopy",
+    "keywords": [
+     "copy.copy",
+     "deepcopy",
+     "copy module"
+    ]
+   },
+   {
+    "point": "changing nested items affects the shallow copy",
+    "keywords": [
+     "affect",
+     "change",
+     "both"
+    ]
+   }
+  ],
+  "model_answer": "A shallow copy creates a new outer object but keeps references to the same inner objects, so changing a nested list shows up in both. A deep copy recursively copies nested objects too. Use copy.copy and copy.deepcopy.",
+  "follow_up": ""
+ },
+ {
+  "id": "ml-bias-variance",
+  "domain": "machine-learning",
+  "level": "junior",
+  "question": "Explain the bias-variance trade-off.",
+  "key_points": [
+   {
+    "point": "bias: error from too-simple assumptions, underfitting",
+    "keywords": [
+     "underfit",
+     "too simple",
+     "simple model",
+     "high bias"
+    ]
+   },
+   {
+    "point": "variance: sensitivity to training data, overfitting",
+    "keywords": [
+     "overfit",
+     "sensitive",
+     "high variance",
+     "memoriz"
+    ]
+   },
+   {
+    "point": "reducing one often raises the other",
+    "keywords": [
+     "trade",
+     "balance",
+     "increase",
+     "sweet spot"
+    ]
+   },
+   {
+    "point": "controlled by complexity, regularization, more data",
+    "keywords": [
+     "complexity",
+     "regulariz",
+     "more data",
+     "cross-validation",
+     "cross validation"
+    ]
+   }
+  ],
+  "model_answer": "Bias is error from overly simple assumptions, which causes underfitting. Variance is error from being too sensitive to the training data, which causes overfitting. Making a model more complex lowers bias but raises variance, so you look for the balance, using regularization, more data and cross-validation to find it.",
+  "follow_up": "How would you tell from learning curves which problem you have?"
+ },
+ {
+  "id": "ml-overfitting",
+  "domain": "machine-learning",
+  "level": "junior",
+  "question": "How do you detect and reduce overfitting?",
+  "key_points": [
+   {
+    "point": "gap between training and validation performance",
+    "keywords": [
+     "validation",
+     "training accuracy",
+     "gap",
+     "test set",
+     "unseen"
+    ]
+   },
+   {
+    "point": "regularization",
+    "keywords": [
+     "regulariz",
+     "l1",
+     "l2",
+     "dropout",
+     "penalty"
+    ]
+   },
+   {
+    "point": "more data / augmentation",
+    "keywords": [
+     "more data",
+     "augment"
+    ]
+   },
+   {
+    "point": "simpler model / early stopping / pruning",
+    "keywords": [
+     "simpler",
+     "early stopping",
+     "prune",
+     "pruning",
+     "fewer features",
+     "max_depth"
+    ]
+   },
+   {
+    "point": "cross-validation",
+    "keywords": [
+     "cross-validation",
+     "cross validation",
+     "k-fold",
+     "kfold"
+    ]
+   }
+  ],
+  "model_answer": "You detect it when training scores are much better than validation or test scores. To reduce it: regularize (L1/L2, dropout), get more data or augment it, use a simpler model or early stopping, and check with cross-validation.",
+  "follow_up": ""
+ },
+ {
+  "id": "ml-precision-recall",
+  "domain": "machine-learning",
+  "level": "mid",
+  "question": "What are precision and recall, and when do you prefer one over the other?",
+  "key_points": [
+   {
+    "point": "precision: of predicted positives, how many are correct",
+    "keywords": [
+     "predicted positive",
+     "false positive",
+     "tp / (tp + fp)",
+     "tp/(tp+fp)",
+     "correct positive"
+    ]
+   },
+   {
+    "point": "recall: of actual positives, how many were found",
+    "keywords": [
+     "actual positive",
+     "false negative",
+     "tp / (tp + fn)",
+     "tp/(tp+fn)",
+     "found",
+     "sensitivity"
+    ]
+   },
+   {
+    "point": "prefer recall when missing positives is costly (e.g. disease)",
+    "keywords": [
+     "disease",
+     "cancer",
+     "fraud",
+     "medical",
+     "missing"
+    ]
+   },
+   {
+    "point": "prefer precision when false alarms are costly (e.g. spam)",
+    "keywords": [
+     "spam",
+     "false alarm"
+    ]
+   },
+   {
+    "point": "F1 balances them / threshold",
+    "keywords": [
+     "f1",
+     "threshold",
+     "harmonic"
+    ]
+   }
+  ],
+  "model_answer": "Precision is TP / (TP + FP): of everything predicted positive, how much is right. Recall is TP / (TP + FN): of all real positives, how many you caught. Favour recall when a miss is costly, like disease screening or fraud. Favour precision when false alarms are costly, like spam filtering. F1 and the decision threshold balance the two.",
+  "follow_up": "Why is accuracy misleading on imbalanced data?"
+ },
+ {
+  "id": "ml-rf-vs-gb",
+  "domain": "machine-learning",
+  "level": "mid",
+  "question": "Compare random forests and gradient boosting.",
+  "key_points": [
+   {
+    "point": "random forest: many trees trained independently (bagging) and averaged",
+    "keywords": [
+     "bagging",
+     "independent",
+     "parallel",
+     "average",
+     "bootstrap"
+    ]
+   },
+   {
+    "point": "gradient boosting: trees built sequentially to fix previous errors",
+    "keywords": [
+     "sequential",
+     "residual",
+     "previous errors",
+     "one after another",
+     "corrects"
+    ]
+   },
+   {
+    "point": "forests are robust and easy to tune; boosting often more accurate but needs tuning",
+    "keywords": [
+     "tuning",
+     "learning rate",
+     "robust",
+     "accurate"
+    ]
+   },
+   {
+    "point": "boosting can overfit more easily",
+    "keywords": [
+     "overfit"
+    ]
+   }
+  ],
+  "model_answer": "A random forest trains many deep trees independently on bootstrap samples (bagging) and averages them, which cuts variance and needs little tuning. Gradient boosting builds shallow trees one after another, each fitting the errors of the previous ones. It is often more accurate on tabular data, but it needs careful tuning (learning rate, depth, number of trees) and can overfit.",
+  "follow_up": ""
+ },
+ {
+  "id": "ml-data-leakage",
+  "domain": "machine-learning",
+  "level": "senior",
+  "question": "What is data leakage and how do you prevent it?",
+  "key_points": [
+   {
+    "point": "information from outside the training data / from the target leaks into features",
+    "keywords": [
+     "target",
+     "future",
+     "outside",
+     "test data",
+     "label"
+    ]
+   },
+   {
+    "point": "leads to over-optimistic scores that fail in production",
+    "keywords": [
+     "optimistic",
+     "too good",
+     "production",
+     "real world"
+    ]
+   },
+   {
+    "point": "fit preprocessing on training data only / pipelines",
+    "keywords": [
+     "pipeline",
+     "fit on train",
+     "only on the training",
+     "scaler"
+    ]
+   },
+   {
+    "point": "split by time / group when needed",
+    "keywords": [
+     "time",
+     "temporal",
+     "group",
+     "chronolog"
+    ]
+   }
+  ],
+  "model_answer": "Leakage is when features carry information the model will not have at prediction time, like the target itself or future data, or when test data influences preprocessing. Scores look great but fail in production. Prevent it by fitting all preprocessing inside a pipeline on training data only, and by splitting by time or group when the data needs it.",
+  "follow_up": ""
+ },
+ {
+  "id": "dl-backprop",
+  "domain": "deep-learning",
+  "level": "junior",
+  "question": "How does backpropagation work?",
+  "key_points": [
+   {
+    "point": "forward pass computes predictions and loss",
+    "keywords": [
+     "forward",
+     "loss"
+    ]
+   },
+   {
+    "point": "chain rule computes gradients layer by layer backwards",
+    "keywords": [
+     "chain rule",
+     "gradient",
+     "backward",
+     "derivative"
+    ]
+   },
+   {
+    "point": "weights updated with gradient descent and a learning rate",
+    "keywords": [
+     "gradient descent",
+     "learning rate",
+     "update",
+     "optimizer"
+    ]
+   }
+  ],
+  "model_answer": "In the forward pass the network makes predictions and computes the loss. Backpropagation then applies the chain rule backwards through the layers to get the gradient of the loss for every weight. An optimizer such as gradient descent updates each weight a small step against its gradient, scaled by the learning rate.",
+  "follow_up": ""
+ },
+ {
+  "id": "dl-vanishing",
+  "domain": "deep-learning",
+  "level": "mid",
+  "question": "What is the vanishing gradient problem and how is it addressed?",
+  "key_points": [
+   {
+    "point": "gradients shrink as they flow back through many layers",
+    "keywords": [
+     "shrink",
+     "small",
+     "vanish",
+     "early layers",
+     "deep"
+    ]
+   },
+   {
+    "point": "caused by saturating activations like sigmoid/tanh",
+    "keywords": [
+     "sigmoid",
+     "tanh",
+     "saturat"
+    ]
+   },
+   {
+    "point": "fixes: ReLU, residual connections, normalization, good init",
+    "keywords": [
+     "relu",
+     "residual",
+     "skip connection",
+     "batch norm",
+     "normaliz",
+     "initializ",
+     "lstm"
+    ]
+   }
+  ],
+  "model_answer": "Gradients get multiplied by small numbers at each layer, so in deep networks they shrink towards zero and early layers barely learn. Saturating activations like sigmoid and tanh make it worse. Fixes include ReLU-family activations, residual (skip) connections, normalization layers, careful initialization, and gated units like LSTMs for sequences.",
+  "follow_up": ""
+ },
+ {
+  "id": "dl-cnn",
+  "domain": "deep-learning",
+  "level": "junior",
+  "question": "Why do convolutional neural networks work well on images?",
+  "key_points": [
+   {
+    "point": "filters detect local patterns like edges",
+    "keywords": [
+     "filter",
+     "kernel",
+     "local",
+     "edge",
+     "pattern"
+    ]
+   },
+   {
+    "point": "weight sharing means far fewer parameters",
+    "keywords": [
+     "weight sharing",
+     "shared",
+     "fewer parameters",
+     "parameters"
+    ]
+   },
+   {
+    "point": "translation invariance / pooling",
+    "keywords": [
+     "translation",
+     "invarian",
+     "pooling",
+     "position"
+    ]
+   },
+   {
+    "point": "deeper layers build hierarchical features",
+    "keywords": [
+     "hierarch",
+     "deeper layers",
+     "complex features",
+     "shapes"
+    ]
+   }
+  ],
+  "model_answer": "Convolution filters slide over the image to detect local patterns like edges and textures. The same weights are shared across positions, so there are far fewer parameters than a dense layer, and a pattern is recognised wherever it appears. Pooling adds tolerance to small shifts, and stacked layers build a hierarchy from edges to parts to objects.",
+  "follow_up": ""
+ },
+ {
+  "id": "dl-dropout",
+  "domain": "deep-learning",
+  "level": "junior",
+  "question": "What does dropout do?",
+  "key_points": [
+   {
+    "point": "randomly turns off neurons during training",
+    "keywords": [
+     "random",
+     "turn off",
+     "drop",
+     "zero",
+     "deactivat"
+    ]
+   },
+   {
+    "point": "reduces overfitting / co-adaptation",
+    "keywords": [
+     "overfit",
+     "regulariz",
+     "co-adapt",
+     "rely"
+    ]
+   },
+   {
+    "point": "disabled at inference time",
+    "keywords": [
+     "inference",
+     "test time",
+     "evaluation",
+     "eval"
+    ]
+   }
+  ],
+  "model_answer": "During training dropout randomly sets a fraction of activations to zero, so neurons cannot rely on specific partners. This acts as regularization and reduces overfitting. At inference it is turned off and the activations are scaled so their expected size stays the same.",
+  "follow_up": ""
+ },
+ {
+  "id": "dl-transfer",
+  "domain": "deep-learning",
+  "level": "mid",
+  "question": "What is transfer learning and when would you use it?",
+  "key_points": [
+   {
+    "point": "reuse a model pretrained on a large dataset",
+    "keywords": [
+     "pretrained",
+     "pre-trained",
+     "imagenet",
+     "large dataset"
+    ]
+   },
+   {
+    "point": "fine-tune / replace the head on your task",
+    "keywords": [
+     "fine-tun",
+     "head",
+     "last layer",
+     "freeze"
+    ]
+   },
+   {
+    "point": "useful with little data / saves compute",
+    "keywords": [
+     "little data",
+     "little labelled data",
+     "small dataset",
+     "less data",
+     "compute",
+     "faster",
+     "training time",
+     "saves"
+    ]
+   }
+  ],
+  "model_answer": "Transfer learning starts from a model pretrained on a large dataset, keeps its learned features, and adapts it to your task: replace the output head, freeze early layers, and fine-tune. It works well when you have little labelled data and saves a lot of training time.",
+  "follow_up": ""
+ },
+ {
+  "id": "llm-rag",
+  "domain": "llm",
+  "level": "junior",
+  "question": "What is retrieval-augmented generation (RAG) and why use it?",
+  "key_points": [
+   {
+    "point": "retrieve relevant documents for the question",
+    "keywords": [
+     "retriev",
+     "search",
+     "relevant documents",
+     "vector"
+    ]
+   },
+   {
+    "point": "put them in the prompt as context",
+    "keywords": [
+     "context",
+     "prompt",
+     "augment"
+    ]
+   },
+   {
+    "point": "reduces hallucination / grounds answers in your data",
+    "keywords": [
+     "hallucinat",
+     "ground",
+     "your data",
+     "private data",
+     "up to date",
+     "up-to-date"
+    ]
+   },
+   {
+    "point": "no need to retrain the model",
+    "keywords": [
+     "retrain",
+     "fine-tun",
+     "without training"
+    ]
+   }
+  ],
+  "model_answer": "RAG first retrieves the documents most relevant to a question, usually by vector search over embeddings, then puts them in the prompt so the model answers from that context. It grounds answers in your own, current data and reduces hallucination, without retraining the model.",
+  "follow_up": "How would you choose the chunk size?"
+ },
+ {
+  "id": "llm-embeddings",
+  "domain": "llm",
+  "level": "junior",
+  "question": "What are embeddings?",
+  "key_points": [
+   {
+    "point": "vectors that represent meaning",
+    "keywords": [
+     "vector",
+     "numbers",
+     "dense"
+    ]
+   },
+   {
+    "point": "similar meaning means close vectors",
+    "keywords": [
+     "similar",
+     "close",
+     "distance",
+     "cosine"
+    ]
+   },
+   {
+    "point": "used for search, clustering, RAG",
+    "keywords": [
+     "search",
+     "cluster",
+     "rag",
+     "recommend",
+     "retriev"
+    ]
+   }
+  ],
+  "model_answer": "Embeddings are dense vectors that represent the meaning of text (or images). Texts with similar meaning get vectors that are close, for example by cosine similarity, which powers semantic search, clustering, recommendations and the retrieval step in RAG.",
+  "follow_up": ""
+ },
+ {
+  "id": "llm-hallucination",
+  "domain": "llm",
+  "level": "mid",
+  "question": "How do you reduce hallucinations in an LLM application?",
+  "key_points": [
+   {
+    "point": "ground answers with retrieval / provide sources",
+    "keywords": [
+     "rag",
+     "retriev",
+     "ground",
+     "source",
+     "context"
+    ]
+   },
+   {
+    "point": "instruct the model to say it does not know",
+    "keywords": [
+     "don't know",
+     "do not know",
+     "does not know",
+     "i don't know",
+     "admit",
+     "refuse",
+     "not sure"
+    ]
+   },
+   {
+    "point": "lower temperature / constrain output",
+    "keywords": [
+     "temperature",
+     "structured",
+     "json",
+     "constrain"
+    ]
+   },
+   {
+    "point": "evaluate and test with known questions",
+    "keywords": [
+     "evaluat",
+     "test",
+     "benchmark",
+     "check"
+    ]
+   },
+   {
+    "point": "cite / verify claims",
+    "keywords": [
+     "cite",
+     "citation",
+     "verify"
+    ]
+   }
+  ],
+  "model_answer": "Ground the model in retrieved context and ask it to cite sources; tell it to say it does not know when the context lacks the answer; lower the temperature and constrain the output format; and build an evaluation set of known questions to measure hallucination rate as you change prompts or retrieval.",
+  "follow_up": ""
+ },
+ {
+  "id": "llm-finetune-vs-rag",
+  "domain": "llm",
+  "level": "mid",
+  "question": "When would you fine-tune an LLM instead of using RAG?",
+  "key_points": [
+   {
+    "point": "RAG for knowledge that changes / facts",
+    "keywords": [
+     "knowledge",
+     "facts",
+     "changes",
+     "up to date",
+     "documents"
+    ]
+   },
+   {
+    "point": "fine-tune for style, format, behaviour or a narrow task",
+    "keywords": [
+     "style",
+     "format",
+     "tone",
+     "behavio",
+     "narrow task",
+     "specific task"
+    ]
+   },
+   {
+    "point": "fine-tuning costs data and compute; LoRA makes it cheaper",
+    "keywords": [
+     "cost",
+     "data",
+     "compute",
+     "lora",
+     "peft"
+    ]
+   },
+   {
+    "point": "they can be combined",
+    "keywords": [
+     "combine",
+     "both"
+    ]
+   }
+  ],
+  "model_answer": "Use RAG when the model needs knowledge, especially facts that change, because you only update documents. Fine-tune when you need a consistent style, output format or behaviour on a narrow task. Fine-tuning needs labelled data and compute, which LoRA/PEFT reduces, and the two can be combined.",
+  "follow_up": ""
+ },
+ {
+  "id": "llm-agents",
+  "domain": "llm",
+  "level": "senior",
+  "question": "What is an AI agent, and what makes agents hard to put in production?",
+  "key_points": [
+   {
+    "point": "LLM that plans and calls tools in a loop",
+    "keywords": [
+     "tool",
+     "function calling",
+     "loop",
+     "plan",
+     "action"
+    ]
+   },
+   {
+    "point": "errors compound over many steps",
+    "keywords": [
+     "compound",
+     "many steps",
+     "errors",
+     "unreliable"
+    ]
+   },
+   {
+    "point": "needs guardrails / human approval",
+    "keywords": [
+     "guardrail",
+     "approval",
+     "human",
+     "permission"
+    ]
+   },
+   {
+    "point": "cost and latency",
+    "keywords": [
+     "cost",
+     "latency",
+     "slow"
+    ]
+   },
+   {
+    "point": "evaluation and observability",
+    "keywords": [
+     "evaluat",
+     "observab",
+     "logging",
+     "tracing",
+     "monitor"
+    ]
+   }
+  ],
+  "model_answer": "An agent is an LLM that decides what to do next, calls tools (APIs, search, code) and loops until the task is done. In production, small errors compound across steps, so you need guardrails, human approval for risky actions, cost and latency limits, and strong evaluation, logging and tracing to see what it did.",
+  "follow_up": ""
+ },
+ {
+  "id": "sql-joins",
+  "domain": "sql",
+  "level": "junior",
+  "question": "Explain INNER JOIN vs LEFT JOIN.",
+  "key_points": [
+   {
+    "point": "inner join keeps only matching rows",
+    "keywords": [
+     "only matching",
+     "both tables",
+     "match in both",
+     "intersection"
+    ]
+   },
+   {
+    "point": "left join keeps all rows from the left table",
+    "keywords": [
+     "all rows from the left",
+     "all left",
+     "left table",
+     "every row"
+    ]
+   },
+   {
+    "point": "non-matches get NULL",
+    "keywords": [
+     "null"
+    ]
+   }
+  ],
+  "model_answer": "INNER JOIN returns only rows that have a match in both tables. LEFT JOIN returns every row from the left table, with matching right-table columns, and NULLs where there is no match.",
+  "follow_up": ""
+ },
+ {
+  "id": "sql-where-having",
+  "domain": "sql",
+  "level": "junior",
+  "question": "What is the difference between WHERE and HAVING?",
+  "key_points": [
+   {
+    "point": "WHERE filters rows before grouping",
+    "keywords": [
+     "before",
+     "rows",
+     "individual"
+    ]
+   },
+   {
+    "point": "HAVING filters groups after GROUP BY",
+    "keywords": [
+     "after",
+     "group",
+     "aggregat"
+    ]
+   },
+   {
+    "point": "HAVING can use aggregates like COUNT/SUM",
+    "keywords": [
+     "count",
+     "sum",
+     "avg",
+     "aggregate"
+    ]
+   }
+  ],
+  "model_answer": "WHERE filters individual rows before grouping. HAVING filters the groups after GROUP BY, so it can use aggregates such as COUNT(*) > 5 or SUM(amount) > 1000.",
+  "follow_up": ""
+ },
+ {
+  "id": "sql-index",
+  "domain": "sql",
+  "level": "mid",
+  "question": "What is an index and what is its trade-off?",
+  "key_points": [
+   {
+    "point": "data structure (e.g. B-tree) for fast lookups",
+    "keywords": [
+     "b-tree",
+     "btree",
+     "fast",
+     "lookup",
+     "search",
+     "speed"
+    ]
+   },
+   {
+    "point": "slows down writes / uses storage",
+    "keywords": [
+     "insert",
+     "update",
+     "write",
+     "slower",
+     "storage",
+     "space"
+    ]
+   },
+   {
+    "point": "index columns used in WHERE / JOIN / ORDER BY",
+    "keywords": [
+     "where",
+     "join",
+     "order by",
+     "filter"
+    ]
+   }
+  ],
+  "model_answer": "An index is an extra data structure, usually a B-tree, that lets the database find rows without scanning the whole table. It speeds up reads on columns used in WHERE, JOIN and ORDER BY, but every insert and update must maintain it, so writes get slower and it takes storage.",
+  "follow_up": ""
+ },
+ {
+  "id": "sql-window",
+  "domain": "sql",
+  "level": "senior",
+  "question": "What are window functions? Give an example.",
+  "key_points": [
+   {
+    "point": "compute across related rows without collapsing them",
+    "keywords": [
+     "without collapsing",
+     "keep rows",
+     "each row",
+     "not collapse",
+     "across rows"
+    ]
+   },
+   {
+    "point": "OVER (PARTITION BY ... ORDER BY ...)",
+    "keywords": [
+     "over",
+     "partition by"
+    ]
+   },
+   {
+    "point": "examples: ROW_NUMBER, RANK, running total, LAG",
+    "keywords": [
+     "row_number",
+     "rank",
+     "running total",
+     "lag",
+     "lead",
+     "moving average"
+    ]
+   }
+  ],
+  "model_answer": "Window functions compute a value across a set of related rows while keeping each row, unlike GROUP BY. They use OVER (PARTITION BY ... ORDER BY ...). Example: ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC) to get each customer's latest order, or SUM(amount) OVER (ORDER BY day) for a running total.",
+  "follow_up": ""
+ },
+ {
+  "id": "sql-normalization",
+  "domain": "sql",
+  "level": "mid",
+  "question": "What is database normalization?",
+  "key_points": [
+   {
+    "point": "organize tables to reduce redundancy",
+    "keywords": [
+     "redundan",
+     "duplicat"
+    ]
+   },
+   {
+    "point": "avoid update / insert / delete anomalies",
+    "keywords": [
+     "anomal",
+     "inconsisten",
+     "integrity"
+    ]
+   },
+   {
+    "point": "normal forms 1NF, 2NF, 3NF",
+    "keywords": [
+     "1nf",
+     "2nf",
+     "3nf",
+     "normal form"
+    ]
+   },
+   {
+    "point": "sometimes denormalize for read speed",
+    "keywords": [
+     "denormaliz",
+     "performance",
+     "read"
+    ]
+   }
+  ],
+  "model_answer": "Normalization splits data into related tables so each fact is stored once. That removes duplication and the update, insert and delete anomalies it causes. It follows normal forms (1NF, 2NF, 3NF). Analytics systems sometimes denormalize on purpose for faster reads.",
+  "follow_up": ""
+ },
+ {
+  "id": "bh-challenge",
+  "domain": "behavioral",
+  "level": "any",
+  "question": "Tell me about a difficult technical problem you solved.",
+  "key_points": [],
+  "model_answer": "",
+  "follow_up": "What would you do differently now?"
+ },
+ {
+  "id": "bh-conflict",
+  "domain": "behavioral",
+  "level": "any",
+  "question": "Tell me about a time you disagreed with a teammate. What happened?",
+  "key_points": [],
+  "model_answer": "",
+  "follow_up": ""
+ },
+ {
+  "id": "bh-failure",
+  "domain": "behavioral",
+  "level": "any",
+  "question": "Describe a project that did not go as planned. What did you learn?",
+  "key_points": [],
+  "model_answer": "",
+  "follow_up": ""
+ },
+ {
+  "id": "bh-learn-fast",
+  "domain": "behavioral",
+  "level": "any",
+  "question": "Tell me about a time you had to learn a new technology quickly.",
+  "key_points": [],
+  "model_answer": "",
+  "follow_up": ""
+ },
+ {
+  "id": "bh-deadline",
+  "domain": "behavioral",
+  "level": "any",
+  "question": "Tell me about a time you worked under a tight deadline.",
+  "key_points": [],
+  "model_answer": "",
+  "follow_up": ""
+ }
+]
