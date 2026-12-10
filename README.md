@@ -2,6 +2,13 @@
 
 An interview simulator for AI and software roles. Pick topics and a level, answer questions one by one, and get a score, what you covered, what you missed, concrete tips and a model answer after every question. At the end you get a per-topic score and a downloadable report.
 
+
+## Screenshots
+
+| Feedback on a strong answer | ...and on a weak one | Final summary |
+|---|---|---|
+| ![Strong answer](docs/screenshots/coach-3-feedback.jpg) | ![Weak answer](docs/screenshots/coach-4-feedback.jpg) | ![Summary](docs/screenshots/coach-5-summary.jpg) |
+
 ## Topics
 
 30 questions across 6 areas: **Python, Machine learning, Deep learning, LLMs & GenAI, SQL** and **Behavioural**, at junior, mid and senior level.
